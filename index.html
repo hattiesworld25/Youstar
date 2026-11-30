@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>YouStar Premium</title>
+<style>
+:root{
+  --bg-base:#050505; --bg-panel:#111111; --bg-card:#1a1a1a; --bg-card2:#222;
+  --text-main:#f5f5f5; --text-muted:#a8a8a8; --gold:#d4af37; --gold-bright:#ffd700;
+  --gold-dim:rgba(212,175,55,.16); --border:#2a2a2a; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg-base);color:var(--text-main);overflow-x:hidden;line-height:1.5}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--bg-base)}::-webkit-scrollbar-thumb{background:#333;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+button,input,select,textarea{font:inherit}
+button{min-height:40px}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px 20px;background:rgba(17,17,17,.97);border-bottom:1px solid var(--border)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.5px;cursor:pointer;white-space:nowrap;background:none;border:0;color:var(--text-main);padding:6px 2px}
+.logo span{color:var(--gold)}
+.search-container{flex:1;max-width:620px;display:flex}
+input[type="search"]{width:100%;background:#000;border:1px solid var(--border);color:var(--text-main);border-radius:999px;padding:11px 18px;font-size:15px;min-height:44px}
+input[type="search"]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
+.header-actions{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.btn{background:var(--bg-card);color:var(--text-main);border:1px solid var(--border);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px}
+.btn:hover{background:#252525;border-color:#444}
+.btn-gold{background:var(--gold);color:#000;border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold-bright);border-color:var(--gold-bright)}
+.btn-outline-gold{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-outline-gold:hover{background:var(--gold-dim)}
+.layout{display:flex;min-height:calc(100vh - 69px)}
+aside{width:232px;flex-shrink:0;padding:20px 12px;border-right:1px solid var(--border);background:var(--bg-panel);display:flex;flex-direction:column;gap:6px}
+aside .nav-group{display:flex;flex-direction:column;gap:4px}
+aside .divider{height:1px;background:var(--border);margin:14px 4px}
+aside button{width:100%;text-align:left;background:transparent;color:var(--text-muted);border:0;border-radius:12px;padding:12px 16px;cursor:pointer;font-size:15px;font-weight:500;min-height:44px}
+aside button:hover{background:var(--bg-card);color:var(--text-main)}
+aside button.active{background:var(--gold-dim);color:var(--gold);font-weight:700}
+main{flex:1;min-width:0;padding:24px 28px 40px}
+.mobile-cats{display:none;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.chip.active{background:var(--gold);color:#000;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:26px 22px}
+.card{cursor:pointer;background:none;border:0;text-align:left;color:inherit;padding:0;width:100%}
+.thumb{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.card:hover .thumb,.card:focus-visible .thumb{box-shadow:0 8px 22px var(--gold-dim)}
+.thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.88);padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.meta{display:flex;gap:12px;margin-top:12px;align-items:flex-start}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;flex-shrink:0;color:#111;border:2px solid transparent}
+.card:hover .avatar{border-color:var(--gold)}
+.meta h3{font-size:15.5px;line-height:1.35;font-weight:600}
+.sub{color:var(--text-muted);font-size:13.5px;line-height:1.45}
+.empty{text-align:center;margin-top:48px;font-size:16px;color:var(--text-muted)}
+.watch-container{max-width:1100px;margin:0 auto}
+.back-nav{margin-bottom:14px}
+video.player{width:100%;border-radius:16px;background:#000;max-height:70vh;box-shadow:0 10px 30px rgba(0,0,0,.8)}
+.watch-header{margin:18px 0 14px;font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.25}
+.watch-actions-row{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.watch-actions-row .meta{margin-top:0}
+.actions-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rating-box{display:flex;align-items:center;gap:8px;background:var(--bg-card);padding:6px 14px;border-radius:999px;min-height:44px}
+.stars{display:flex;gap:2px}
+.star{font-size:24px;line-height:1;color:#444;cursor:pointer;user-select:none;background:none;border:0;padding:4px 2px;min-height:36px;min-width:28px}
+.star:hover,.star.hovered{color:var(--gold-bright)}
+.star.active{color:var(--gold)}
+.rating-label{font-size:13px;color:var(--text-muted);font-weight:700}
+.desc-box{background:var(--bg-card);padding:16px;border-radius:12px;margin-top:16px;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.comments-section{margin-top:30px}
+.comment-input-box{display:flex;flex-direction:column;gap:10px;margin:16px 0 22px}
+textarea{width:100%;background:#000;color:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;min-height:84px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--gold)}
+.comment-list{display:flex;flex-direction:column;gap:12px}
+.comment{background:var(--bg-card);border-radius:12px;padding:14px 16px;word-break:break-word}
+.comment strong{color:var(--gold);margin-bottom:4px;display:block;font-size:14px}
+.form-view{max-width:600px;margin:28px auto;background:var(--bg-panel);padding:32px;border-radius:20px;border:1px solid var(--border)}
+.form-view h2{text-align:center;color:var(--gold);margin-bottom:26px;font-size:26px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;margin-bottom:8px;font-size:14px;color:var(--text-muted);font-weight:600}
+.form-group input,.form-group select{width:100%;background:#000;border:1px solid var(--border);color:#fff;padding:13px 14px;border-radius:12px;font-size:15px;min-height:48px}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--gold)}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:26px;flex-wrap:wrap}
+.msg-box{padding:12px;border-radius:10px;margin-bottom:18px;display:none;text-align:center;font-weight:700}
+.msg-success{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold);display:block}
+@media(max-width:900px){
+  aside{display:none}
+  .mobile-cats{display:flex}
+  main{padding:18px 16px 36px}
+  header{flex-wrap:wrap;padding:10px 14px;gap:10px}
+  .logo{font-size:23px}
+  .search-container{order:3;flex-basis:100%;max-width:none}
+  .header-actions{margin-left:auto}
+  .header-actions .btn{padding:8px 13px;font-size:13.5px}
+}
+@media(max-width:480px){
+  .form-view{padding:22px 18px;margin:12px auto}
+  .watch-actions-row{flex-direction:column}
+  .form-actions .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="logo" id="navLogo" aria-label="YouStar home">You<span>Star</span></button>
+  <div class="search-container">
+    <input id="searchInput" type="search" placeholder="Search premium content..." aria-label="Search videos" />
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-outline-gold" id="navUpload">+ Upload</button>
+    <button class="btn" id="navLogin">Login</button>
+    <button class="btn btn-gold" id="navSignup">Sign Up</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside aria-label="Categories">
+    <div class="nav-group" id="catNav">
+      <button class="active" data-cat="All">Home</button>
+      <button data-cat="Music">Music</button>
+      <button data-cat="Tech">Tech</button>
+      <button data-cat="Travel">Travel</button>
+      <button data-cat="Food">Food</button>
+    </div>
+    <div class="divider"></div>
+    <div class="nav-group">
+      <button id="navSettings">⚙&nbsp; Settings</button>
+    </div>
+  </aside>
+  <main id="app"></main>
+</div>
+
+<script>
+var state = {
+  view:'home', category:'All', searchQuery:'', currentVideoId:null,
+  likes:{}, subs:{}, ratings:{},
+  comments:{ 'default':[
+    {user:"Nova", text:"The color grade on this is unreal."},
+    {user:"Kai", text:"Watched this twice already. YouStar recs are dialed in."}
+  ]},
+  videos:[
+    {id:"bbb",title:"Big Buck Bunny — open movie night",channel:"Blender Stars",views:"12M views",age:"3 years ago",cat:"Travel",color:"#e85d4c",dur:"9:56",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",desc:"A short open movie about a giant bunny and a very bad day in the meadow."},
+    {id:"ele",title:"Elephants Dream — studio walkthrough",channel:"Orange Studio",views:"4.1M views",age:"5 years ago",cat:"Tech",color:"#f4a261",dur:"10:53",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",desc:"A surreal machine-room story from the Orange open movie project."},
+    {id:"sintel",title:"Sintel trailer cut",channel:"Durian Films",views:"8.8M views",age:"2 years ago",cat:"Music",color:"#7b68ee",dur:"14:48",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",desc:"A dragon, a search, and a score that sticks with you."},
+    {id:"tears",title:"Tears of Steel — city VFX reel",channel:"Mango Lab",views:"2.4M views",age:"1 year ago",cat:"Tech",color:"#2a9d8f",dur:"12:14",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",desc:"Robots, live action, and a future Amsterdam skyline."},
+    {id:"subaru",title:"Night drive loops",channel:"Road Kitchen",views:"901K views",age:"6 months ago",cat:"Food",color:"#e9c46a",dur:"0:15",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",desc:"A short joyride clip used as a demo upload on YouStar."},
+    {id:"escape",title:"Escape the city in 15 seconds",channel:"Weekender",views:"3.2M views",age:"8 months ago",cat:"Travel",color:"#457b9d",dur:"0:15",src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",desc:"A tiny travel teaser for the YouStar demo feed."}
+  ]
+};
+var appEl = document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function navigate(view, videoId){
+  state.view = view;
+  if(videoId) state.currentVideoId = videoId;
+  window.scrollTo(0,0);
+  render();
+}
+function render(){
+  appEl.innerHTML='';
+  if(state.view==='home') renderHome();
+  else if(state.view==='watch') renderWatch();
+  else if(state.view==='upload') renderUpload();
+  else if(state.view==='login') renderAuth('Login');
+  else if(state.view==='signup') renderAuth('Sign Up');
+  else if(state.view==='settings') renderSettings();
+  else renderHome();
+}
+function catsHTML(){
+  var cats=['All','Music','Tech','Travel','Food'];
+  var labels={'All':'Home','Music':'Music','Tech':'Tech','Travel':'Travel','Food':'Food'};
+  var h='<div class="mobile-cats" role="navigation" aria-label="Categories">';
+  cats.forEach(function(c){ h+='<button class="chip'+(state.category===c?' active':'')+'" data-mcat="'+c+'">'+labels[c]+'</button>'; });
+  h+='<button class="chip" data-msettings="1">⚙ Settings</button></div>';
+  return h;
+}
+function bindCats(root){
+  root.querySelectorAll('[data-mcat]').forEach(function(b){
+    b.addEventListener('click',function(){ state.category=b.getAttribute('data-mcat'); syncSidebar(); navigate('home'); });
+  });
+  var s=root.querySelector('[data-msettings]');
+  if(s) s.addEventListener('click',function(){ navigate('settings'); });
+}
+function renderHome(){
+  var wrap=document.createElement('div');
+  wrap.innerHTML=catsHTML();
+  bindCats(wrap);
+  var filtered=state.videos.filter(function(v){
+    return (state.category==='All'||v.cat===state.category) && (v.title+' '+v.channel).toLowerCase().indexOf(state.searchQuery.toLowerCase())!==-1;
+  });
+  if(filtered.length===0){
+    var p=document.createElement('p'); p.className='empty'; p.textContent='No premium content matches your search criteria.';
+    wrap.appendChild(p); appEl.appendChild(wrap); return;
+  }
+  var grid=document.createElement('div'); grid.className='grid';
+  filtered.forEach(function(v){
+    var btn=document.createElement('button'); btn.className='card'; btn.type='button';
+    btn.setAttribute('aria-label','Watch: '+v.title);
+    btn.innerHTML='<div class="thumb"><video muted preload="metadata" playsinline src="'+esc(v.src)+'#t=1"></video><span class="dur">'+esc(v.dur)+'</span></div>'
+      +'<div class="meta"><div class="avatar" style="background:'+esc(v.color)+'">'+esc(v.channel.charAt(0))+'</div>'
+      +'<div style="min-width:0"><h3>'+esc(v.title)+'</h3><div class="sub">'+esc(v.channel)+'<br>'+esc(v.views)+' · '+esc(v.age)+'</div></div></div>';
+    btn.addEventListener('click',function(){ navigate('watch', v.id); });
+    grid.appendChild(btn);
+  });
+  wrap.appendChild(grid);
+  appEl.appendChild(wrap);
+}
+function renderWatch(){
+  var v=null;
+  for(var i=0;i<state.videos.length;i++){ if(state.videos[i].id===state.currentVideoId) v=state.videos[i]; }
+  if(!v){ navigate('home'); return; }
+  var isLiked=!!state.likes[v.id];
+  var isSubbed=!!state.subs[v.channel];
+  var threads=state.comments[v.id]||state.comments['default'];
+  var currentRating=state.ratings[v.id]||0;
+  var stars='';
+  for(var s=1;s<=5;s++){ stars+='<button type="button" class="star'+(s<=currentRating?' active':'')+'" data-val="'+s+'" aria-label="Rate '+s+' stars">★</button>'; }
+  var commentsHtml=threads.map(function(c){ return '<div class="comment"><strong>'+esc(c.user)+'</strong><div>'+esc(c.text)+'</div></div>'; }).join('');
+  appEl.innerHTML='<div class="watch-container">'
+    +'<div class="back-nav"><button class="btn" id="backToHomeBtn">← Back to Home</button></div>'
+    +'<video class="player" controls autoplay playsinline src="'+esc(v.src)+'"></video>'
+    +'<h1 class="watch-header">'+esc(v.title)+'</h1>'
+    +'<div class="watch-actions-row"><div class="meta"><div class="avatar" style="background:'+esc(v.color)+'">'+esc(v.channel.charAt(0))+'</div>'
+    +'<div><strong>'+esc(v.channel)+'</strong><div class="sub">'+esc(v.views)+' · '+esc(v.age)+'</div></div>'
+    +'<div style="margin-left:10px"><button class="btn '+(isSubbed?'btn-gold':'')+'" id="toggleSubBtn">'+(isSubbed?'Subscribed':'Subscribe')+'</button></div></div>'
+    +'<div class="actions-right"><div class="rating-box"><span class="rating-label">Rate:</span><div class="stars" id="starContainer">'+stars+'</div></div>'
+    +'<button class="btn '+(isLiked?'btn-gold':'')+'" id="toggleLikeBtn">'+(isLiked?'♥ Liked':'♡ Like')+'</button></div></div>'
+    +'<div class="desc-box">'+esc(v.desc)+'</div>'
+    +'<div class="comments-section"><h3>Comments</h3><div class="comment-input-box"><textarea id="commentDraft" placeholder="Add a premium comment..." aria-label="Add a comment"></textarea><div style="text-align:right"><button class="btn btn-gold" id="postCommentBtn">Post Comment</button></div></div>'
+    +'<div class="comment-list">'+commentsHtml+'</div></div></div>';
+  document.getElementById('backToHomeBtn').addEventListener('click',function(){ navigate('home'); });
+  document.getElementById('toggleLikeBtn').addEventListener('click',function(){ state.likes[v.id]=!state.likes[v.id]; renderWatch(); });
+  document.getElementById('toggleSubBtn').addEventListener('click',function(){ state.subs[v.channel]=!state.subs[v.channel]; renderWatch(); });
+  document.getElementById('postCommentBtn').addEventListener('click',function(){
+    var text=document.getElementById('commentDraft').value.trim();
+    if(!text) return;
+    var base=state.comments[v.id]||state.comments['default'].slice();
+    state.comments[v.id]=[{user:'You',text:text}].concat(base);
+    renderWatch();
+  });
+  var starEls=appEl.querySelectorAll('.star');
+  starEls.forEach(function(star){
+    star.addEventListener('mouseover',function(){
+      var val=parseInt(star.getAttribute('data-val'),10);
+      starEls.forEach(function(x){ x.classList.toggle('hovered', parseInt(x.getAttribute('data-val'),10)<=val); });
+    });
+    star.addEventListener('mouseout',function(){ starEls.forEach(function(x){ x.classList.remove('hovered'); }); });
+    star.addEventListener('click',function(){
+      state.ratings[v.id]=parseInt(star.getAttribute('data-val'),10);
+      renderWatch();
+    });
+  });
+}
+function renderUpload(){
+  appEl.innerHTML='<div class="form-view"><h2>Upload Premium Content</h2><form id="uploadForm">'
+    +'<div class="form-group"><label for="upTitle">Video Title</label><input type="text" id="upTitle" required placeholder="Enter an engaging title"></div>'
+    +'<div class="form-group"><label for="upDesc">Description</label><textarea id="upDesc" required placeholder="Tell viewers about your video"></textarea></div>'
+    +'<div class="form-group"><label for="upCat">Category</label><select id="upCat"><option value="Music">Music</option><option value="Tech">Tech</option><option value="Travel">Travel</option><option value="Food">Food</option></select></div>'
+    +'<div class="form-group"><label for="upUrl">Video URL (MP4)</label><input type="url" id="upUrl" required placeholder="https://example.com/video.mp4" value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"></div>'
+    +'<div class="form-actions"><button type="button" class="btn" id="upCancel">Cancel</button><button type="submit" class="btn btn-gold">Publish Video</button></div></form></div>';
+  document.getElementById('upCancel').addEventListener('click',function(){ navigate('home'); });
+  document.getElementById('uploadForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nv={ id:'v_'+Math.random().toString(36).slice(2,11),
+      title:document.getElementById('upTitle').value, channel:'You', views:'0 views', age:'Just now',
+      cat:document.getElementById('upCat').value, color:'#d4af37', dur:'0:00',
+      src:document.getElementById('upUrl').value, desc:document.getElementById('upDesc').value };
+    state.videos.unshift(nv);
+    state.category='All'; syncSidebar();
+    navigate('home');
+  });
+}
+function renderAuth(type){
+  var isLogin=(type==='Login');
+  appEl.innerHTML='<div class="form-view"><h2>'+esc(type)+' to YouStar</h2><div id="authMsg" class="msg-box" role="status"></div><form id="authForm">'
+    +(!isLogin?'<div class="form-group"><label>Username</label><input type="text" required placeholder="Choose a username"></div>':'')
+    +'<div class="form-group"><label>Email Address</label><input type="email" required placeholder="Enter your email"></div>'
+    +'<div class="form-group"><label>Password</label><input type="password" required placeholder="Enter your password"></div>'
+    +'<div class="form-actions"><button type="button" class="btn" id="authCancel">Cancel</button><button type="submit" class="btn btn-gold">'+esc(type)+'</button></div></form></div>';
+  document.getElementById('authCancel').addEventListener('click',function(){ navigate('home'); });
+  document.getElementById('authForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg=document.getElementById('authMsg');
+    msg.textContent=type+' successful! Welcome to the elite tier.';
+    msg.className='msg-box msg-success';
+    setTimeout(function(){ navigate('home'); },1200);
+  });
+}
+function renderSettings(){
+  appEl.innerHTML='<div class="form-view"><h2>Account Settings</h2><form id="settingsForm">'
+    +'<div class="form-group"><label>Display Name</label><input type="text" value="You" placeholder="Your display name"></div>'
+    +'<div class="form-group"><label>Theme Preference</label><select><option>Premium Dark Gold (Default)</option><option>Obsidian Black</option></select></div>'
+    +'<div class="form-group"><label>Notifications</label><select><option>All Notifications</option><option>Mentions Only</option><option>None</option></select></div>'
+    +'<div class="form-actions"><button type="button" class="btn" id="setCancel">Cancel</button><button type="submit" class="btn btn-gold">Save Changes</button></div></form></div>';
+  document.getElementById('setCancel').addEventListener('click',function(){ navigate('home'); });
+  document.getElementById('settingsForm').addEventListener('submit',function(e){ e.preventDefault(); navigate('home'); });
+}
+function syncSidebar(){
+  document.querySelectorAll('#catNav button').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-cat')===state.category && state.view==='home');
+  });
+  document.getElementById('navSettings').classList.toggle('active', state.view==='settings');
+}
+document.getElementById('navLogo').addEventListener('click',function(){ state.category='All'; state.view='home'; syncSidebar(); navigate('home'); });
+document.getElementById('navUpload').addEventListener('click',function(){ navigate('upload'); });
+document.getElementById('navLogin').addEventListener('click',function(){ navigate('login'); });
+document.getElementById('navSignup').addEventListener('click',function(){ navigate('signup'); });
+document.getElementById('searchInput').addEventListener('input',function(e){
+  state.searchQuery=e.target.value;
+  if(state.view!=='home'){ state.view='home'; syncSidebar(); render(); } else { renderHome(); }
+});
+document.querySelectorAll('#catNav button').forEach(function(btn){
+  btn.addEventListener('click',function(){ state.category=btn.getAttribute('data-cat'); state.view='home'; syncSidebar(); navigate('home'); });
+});
+document.getElementById('navSettings').addEventListener('click',function(){ navigate('settings'); syncSidebar(); });
+var _origNavigate=navigate;
+navigate=function(view,videoId){ _origNavigate(view,videoId); syncSidebar(); };
+syncSidebar();
+render();
+</script>
+</body>
+</html>
